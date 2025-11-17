@@ -1,15 +1,26 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
-    <id>com.github.novotnyr.projectviewsecondaryactionideaplugin</id>
-    <name>projectview-secondaryaction-idea-plugin</name>
-    <vendor>novotnyr</vendor>
+    <id>com.github.novotnyr.projectviewsecondaryaction</id>
+    <name>Project View Secondary Actions</name>
+    <vendor>Róbert Novotný</vendor>
 
     <depends>com.intellij.modules.platform</depends>
 
-    <resource-bundle>messages.MyBundle</resource-bundle>
-
-    <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.novotnyr.projectviewsecondaryactionideaplugin.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.novotnyr.projectviewsecondaryactionideaplugin.startup.MyProjectActivity" />
-    </extensions>
+    <actions>
+        <group id="com.github.novotnyr.projectviewsecondaryaction.Group"
+               popup="true" compact="false"
+               text="Secondary Actions">
+            <action id="com.github.novotnyr.projectviewsecondaryaction.EnableAction"
+                    class="com.github.novotnyr.projectviewsecondaryaction.EnableAction"
+                    text="Enable Secondary Action"/>
+            <action id="com.github.novotnyr.projectviewsecondaryaction.ExecuteAction"
+                    class="com.github.novotnyr.projectviewsecondaryaction.ExecuteAction"
+                    text="Execute Secondary Action"/>
+            <add-to-group
+                    group-id="ProjectView.ToolWindow.SecondaryActions"
+                    relative-to-action="ProjectView.ToolWindow.Sort.Actions"
+                    anchor="after"
+            />
+        </group>
+    </actions>
 </idea-plugin>
